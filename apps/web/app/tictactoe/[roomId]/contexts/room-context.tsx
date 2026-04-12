@@ -30,7 +30,7 @@ interface ContextValue {
   gameState: GameState | null
   makeMove: ({ row, col }: { row: number; col: number }) => void
   playerId: string | null
-  resetGame: () => void
+  restartGame: () => void
 }
 
 const Context = createContext<ContextValue | undefined>(undefined)
@@ -110,9 +110,9 @@ export const TicTacToeProvider = ({ children }: { children: ReactNode }) => {
     })
   }
 
-  const resetGame = () => {
+  const restartGame = () => {
     wsRef.current?.send({
-      type: "reset",
+      type: "restart",
     })
   }
 
@@ -121,7 +121,7 @@ export const TicTacToeProvider = ({ children }: { children: ReactNode }) => {
       value={{
         gameState,
         makeMove,
-        resetGame,
+        restartGame,
         playerId: player?.id ?? null,
       }}
     >

@@ -10,13 +10,13 @@ const moveBody = t.Object({
   }),
 })
 
-const resetBody = t.Object({
-  type: t.Literal("reset"),
+const restartBody = t.Object({
+  type: t.Literal("restart"),
 })
 
 const body = t.Union([
   moveBody,
-  resetBody,
+  restartBody,
 ])
 
 const params = t.Object({
@@ -157,11 +157,11 @@ export const ticTacToe = new Elysia({
           send(state)
           break
         }
-        case "reset": {
+        case "restart": {
           if (!room) {
             throw new Error("Game room not found")
           }
-          room.resetGame()
+          room.restartGame()
 
           console.log("Sending game state to players")
           const state = {

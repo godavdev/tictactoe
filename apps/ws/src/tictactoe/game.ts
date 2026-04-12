@@ -149,7 +149,7 @@ export class TicTacToe {
     this.status = "playing"
   }
 
-  resetGame() {
+  restartGame() {
     this.startGame()
   }
 
