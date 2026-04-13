@@ -45,32 +45,34 @@ export const useTicTacToeContext = () => {
   return ctx
 }
 
-const connection = ({ roomId, player }: { roomId: string; player: Player }) =>
-  elysiaClient(player).tictactoe({
-    roomId,
-  })
+const ws = ({ roomId, player }: { roomId: string; player: Player }) =>
+  elysiaClient
+    .tictactoe({
+      roomId,
+    })
+    .subscribe({
+      query: {
+        token: JSON.stringify(player),
+      },
+    })
 
 export const TicTacToeProvider = ({ children }: { children: ReactNode }) => {
   const params = useParams()
   const { player } = usePlayerContext()
   const roomId = params.roomId?.toString() ?? ""
   const [gameState, setState] = useState<GameState | null>(null)
-  const wsRef = useRef<ReturnType<
-    ReturnType<typeof connection>["subscribe"]
-  > | null>(null)
+  const wsRef = useRef<ReturnType<ReturnType<typeof ws>["subscribe"]> | null>(
+    null,
+  )
 
   useEffect(() => {
     if (!(roomId && player)) {
       return
     }
 
-    wsRef.current = connection({
+    wsRef.current = ws({
       roomId,
       player,
-    }).subscribe({
-      query: {
-        token: JSON.stringify(player),
-      },
     })
 
     wsRef.current.on("open", () => {
