@@ -21,6 +21,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { usePlayerContext } from "../contexts/player-context"
 
 const formSchema = z.object({
   name: z
@@ -44,10 +45,11 @@ export const CreateRoomForm = () => {
     },
   })
 
+  const { setName } = usePlayerContext()
   const router = useRouter()
 
   const onSubmit = form.handleSubmit((values) => {
-    console.log(values)
+    setName(values.name)
     const roomId = crypto.randomUUID().split("-")[0]
     router.push(`/tictactoe/${roomId}`)
   })

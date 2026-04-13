@@ -15,15 +15,6 @@ export const TicTacToeHeaders = () => {
           {otherPlayer?.name}'s turn
         </h1>
       )}
-      {gameState?.status === "finished" ? (
-        <h1 className="text-center font-bold text-4xl">
-          {isCurrentPlayer && gameState.currentPlayer !== null
-            ? "You win!"
-            : gameState.currentPlayer === null
-              ? "It's a draw!"
-              : "You lose!"}
-        </h1>
-      ) : null}
     </div>
   )
 }

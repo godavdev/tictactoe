@@ -9,7 +9,7 @@ import { TicTacToeHeaders } from "./headers"
 import { TicTacToeWaitingScreen } from "./waiting-screen"
 
 export const TicTacToe = () => {
-  const { gameState, restartGame } = useTicTacToeContext()
+  const { gameState, restartGame, playerId } = useTicTacToeContext()
 
   if (gameState == null) {
     return null
@@ -19,6 +19,8 @@ export const TicTacToe = () => {
     return <TicTacToeWaitingScreen />
   }
 
+  const isCurrentPlayer = gameState.currentPlayer?.id === playerId
+
   return (
     <div className="flex w-full flex-col items-center justify-center gap-4">
       <TicTacToeHeaders />
@@ -26,6 +28,13 @@ export const TicTacToe = () => {
       {gameState.status === "finished" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <div className="flex flex-col items-center gap-4 rounded-lg bg-white p-8 shadow-lg">
+            <h1 className="text-center font-bold text-4xl">
+              {isCurrentPlayer && gameState.currentPlayer !== null
+                ? "You win!"
+                : gameState.currentPlayer === null
+                  ? "It's a draw!"
+                  : "You lose!"}
+            </h1>
             <Button
               onClick={restartGame}
               size="lg"

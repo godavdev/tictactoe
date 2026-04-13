@@ -21,6 +21,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { usePlayerContext } from "../contexts/player-context"
 
 const formSchema = z.object({
   name: z
@@ -31,13 +32,14 @@ const formSchema = z.object({
       /^[a-zA-Z0-9_]+$/,
       "Username can only contain letters, numbers, and underscores.",
     ),
-  roomId: z.string().length(8, "Room ID must be 8 characters."),
+  roomId: z.string(),
 })
 
 const FORM_ID = "join-room-form"
 
 export const JoinRoomForm = () => {
   const router = useRouter()
+  const { setName } = usePlayerContext()
   const searchParams = useSearchParams()
   const roomId = searchParams.get("roomId") ?? ""
 
@@ -51,7 +53,7 @@ export const JoinRoomForm = () => {
   })
 
   const onSubmit = form.handleSubmit((values) => {
-    console.log(values)
+    setName(values.name)
     const roomId = values.roomId
     router.push(`/tictactoe/${roomId}`)
   })
